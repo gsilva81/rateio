@@ -1,0 +1,274 @@
+:root {
+    /* Paleta Corporativa Atualizada */
+    --cor-primaria: #093A60;           /* Azul corporativo principal */
+    --cor-secundaria: #B9231C;         /* Vermelho institucional */
+    --azul-hover: #0A4A7D;             /* Azul para estados hover */
+    --vermelho-hover: #D32F2F;         /* Vermelho suavizado para hover */
+    --neutro-100: #FFFFFF;             /* Branco puro */
+    --neutro-200: #F8F9FA;             /* Fundo claro */
+    --neutro-500: #6C757D;             /* Cinza médio */
+    --neutro-700: #495057;             /* Cinza escuro */
+    --neutro-900: #212529;             /* Preto suave */
+    --sombra-suave: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --borda-arredondada: 10px;
+    --transicao: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset e Estilos Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+    background-color: var(--neutro-200);
+    color: var(--neutro-900);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Cabeçalho Corporativo */
+.dashboard-header {
+    background: linear-gradient(135deg, var(--cor-primaria) 0%, #0A4A7D 100%);
+    box-shadow: var(--sombra-suave);
+    padding: 1.5rem 0;
+    position: relative;
+    z-index: 100;
+}
+
+.logo {
+    color: var(--neutro-100);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tagline {
+    color: rgba(255,255,255,0.9);
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+}
+
+/* Navegação Premium */
+.nav-container {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+}
+
+.nav-container .btn {
+    border-radius: 50px;
+    padding: 0.75rem 2rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: var(--transicao);
+    border: 2px solid transparent;
+}
+
+.nav-container .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-suave);
+    border-color: rgba(255,255,255,0.2);
+}
+
+/* Sistema de Botões */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.75rem;
+    border: none;
+    border-radius: var(--borda-arredondada);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transicao);
+    font-size: 0.95rem;
+}
+
+.btn-primary {
+    background: var(--cor-primaria);
+    color: var(--neutro-100);
+}
+
+.btn-primary:hover {
+    background: var(--azul-hover);
+}
+
+.btn-danger {
+    background: var(--cor-secundaria);
+    color: var(--neutro-100);
+}
+
+.btn-danger:hover {
+    background: var(--vermelho-hover);
+}
+
+/* Componentes de Dados */
+.dashboard-card {
+    background: var(--neutro-100);
+    padding: 2.5rem;
+    border-radius: var(--borda-arredondada);
+    text-align: center;
+    box-shadow: var(--sombra-suave);
+    transition: var(--transicao);
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+.dashboard-card h3 {
+    color: var(--cor-primaria);
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.dashboard-card p {
+    font-size: 2.75rem;
+    font-weight: 700;
+    color: var(--neutro-900);
+}
+
+/* Tabelas Profissionais */
+.table-responsive {
+    border-radius: var(--borda-arredondada);
+    overflow: hidden;
+    box-shadow: var(--sombra-suave);
+}
+
+.table {
+    background: var(--neutro-100);
+    border-collapse: collapse;
+}
+
+.table thead {
+    background: var(--cor-primaria);
+    color: var(--neutro-100);
+}
+
+.table th {
+    vertical-align: middle;
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.table td {
+    vertical-align: middle;
+    text-align: center;
+}
+
+.table tr:last-child td {
+    border-bottom: none;
+}
+/* Ajuste fino para coluna de ações */
+.table td:last-child {
+    text-align: center !important;
+}
+.user-cell {
+    min-width: 250px;
+    justify-content: center !important;
+}
+
+.avatar-icon {
+    flex-shrink: 0; /* Impede que o avatar diminua */
+}
+.btn-sm {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-sm i {
+    font-size: 1.1rem;
+    margin: 0 !important;
+}
+
+/* Formulários Corporativos */
+.form-control {
+    border: 2px solid var(--neutro-200);
+    border-radius: 8px;
+    padding: 1rem;
+    transition: var(--transicao);
+}
+
+.form-control:focus {
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px rgba(9, 58, 96, 0.1);
+}
+
+/* Alertas Modernos */
+.alert {
+    border-radius: var(--borda-arredondada);
+    padding: 1.25rem;
+    border-left: 4px solid;
+}
+
+.alert-success {
+    background: #F0FFF4;
+    border-color: #38A169;
+    color: #2F855A;
+}
+
+.alert-danger {
+    background: #FFF5F5;
+    border-color: #FC8181;
+    color: #C53030;
+}
+
+/* Efeitos Visuais */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .container {
+        padding: 1.25rem;
+    }
+
+    .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .dashboard-card {
+        padding: 1.5rem;
+    }
+}
+
+/* Elementos de Destaque */
+.highlight {
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.highlight::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--cor-secundaria);
+    border-radius: 2px;
+}

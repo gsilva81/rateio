@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Visualizar Rateio Geral{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Visualizar Rateio Geral</h2>
+    
+    {% if rateio_data %}
+        {% for item in rateio_data %}
+            <div class="rateio-item mb-4">
+                <h3 class="mb-3">
+                    {{ item.item_name }} (Total: R$ {{ "%.2f"|format(item.total_value) }}) 
+                    - {{ item.qtd_usuarios }} usuário(s) 
+                    - Custo/Usuário: R$ {{ "%.2f"|format(item.custo_por_usuario) }}
+                </h3>
+                
+                <table class="table table-striped">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>Usuário</th>
+                            <th>Departamento</th>
+                            <th>Centro de Custo</th>
+                            <th>Unidade</th>
+                            <th>Valor Rateado</th>
+                            <th>% Rateada</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for usuario in item.usuarios %}
+                            <tr>
+                                <td>{{ usuario.username }}</td>
+                                <td>{{ usuario.department }}</td>
+                                <td>{{ usuario.cost_center }}</td>
+                                <td>{{ usuario.unit }}</td>
+                                <td>R$ {{ "%.2f"|format(usuario.valor_rateado) }}</td>
+                                <td>{{ "%.2f"|format(usuario.porcentagem) }}%</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="alert alert-info">
+            Nenhum rateio calculado ainda. Crie associações entre usuários e itens de custo.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

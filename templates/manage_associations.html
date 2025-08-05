@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <h2>🔄 Gerenciar Associações</h2>
+        
+        <div class="card">
+            <h3>Nova Associação</h3>
+            <form id="associateForm" class="form-style">
+                <div class="form-group">
+                    <label>👤 Usuário:</label>
+                    <div class="select-wrapper">
+                        <select id="userSelect" class="form-control" required>
+                            <option value="">Selecione um usuário</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>💰 Item de Custo:</label>
+                    <div class="select-wrapper">
+                        <select id="itemSelect" class="form-control" required>
+                            <option value="">Selecione um item</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-link"></i> Associar
+                </button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>📋 Associações Existentes</h3>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Usuário</th>
+                            <th>Item de Custo</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="associationsTable">
+                        <!-- Dados serão carregados aqui -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const userSelect = document.getElementById('userSelect');
+    const itemSelect = document.getElementById('itemSelect');
+    const form = document.getElementById('associateForm');
+    const tableBody = document.getElementById('associationsTable');
+
+    // Carregar opções
+    const loadOptions = async () => {
+        try {
+            const [usersRes, itemsRes] = await Promise.all([
+                fetch('/api/users'),
+                fetch('/api/cost-items')
+            ]);
+
+            if (!usersRes.ok || !itemsRes.ok) throw new Error('Erro ao carregar dados');
+
+            const [users, items] = await Promise.all([
+                usersRes.json(),
+                itemsRes.json()
+            ]);
+
+            userSelect.innerHTML = '<option value="">Selecione um usuário</option>' + 
+                users.map(user => `<option value="${user.id}">${user.username}</option>`).join('');
+
+            itemSelect.innerHTML = '<option value="">Selecione um item</option>' + 
+                items.map(item => `<option value="${item.id}">${item.name} (R$ ${item.total_value.toFixed(2)})</option>`).join('');
+
+        } catch (error) {
+            showError('Erro ao carregar opções: ' + error.message);
+        }
+    };
+
+    // Carregar associações
+    const loadAssociations = async () => {
+        try {
+            const response = await fetch('/api/associations');
+            if (!response.ok) throw new Error('Erro ' + response.status);
+            
+            const associations = await response.json();
+            
+            tableBody.innerHTML = associations.map(assoc => `
+                <tr>
+                    <td>${assoc.username}</td>
+                    <td>${assoc.item_name}</td>
+                    <td>
+                        <button class="btn btn-danger" 
+                                onclick="deleteAssociation(${assoc.user_id}, ${assoc.cost_item_id})">
+                            <i class="fas fa-unlink"></i> Remover
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+            
+        } catch (error) {
+            showError('Erro ao carregar associações: ' + error.message);
+        }
+    };
+
+    // Criar nova associação
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        try {
+            const response = await fetch('/api/associations', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    user_id: parseInt(userSelect.value),
+                    cost_item_id: parseInt(itemSelect.value)
+                })
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error || 'Erro desconhecido');
+            }
+
+            form.reset();
+            await loadAssociations();
+            showSuccess('Associação criada com sucesso!');
+            
+        } catch (error) {
+            showError(error.message);
+        }
+    });
+
+    // Funções auxiliares
+    window.deleteAssociation = async (userId, itemId) => {
+        if (confirm('Tem certeza que deseja remover esta associação?')) {
+            try {
+                await fetch(`/api/associations/${userId}/${itemId}`, { method: 'DELETE' });
+                await loadAssociations();
+                showSuccess('Associação removida!');
+            } catch (error) {
+                showError('Erro ao remover: ' + error.message);
+            }
+        }
+    };
+
+    function showError(message) {
+        const alert = document.createElement('div');
+        alert.className = 'alert alert-error';
+        alert.innerHTML = `⛔ ${message}`;
+        document.querySelector('.container').prepend(alert);
+        setTimeout(() => alert.remove(), 5000);
+    }
+
+    function showSuccess(message) {
+        const alert = document.createElement('div');
+        alert.className = 'alert alert-success';
+        alert.innerHTML = `✅ ${message}`;
+        document.querySelector('.container').prepend(alert);
+        setTimeout(() => alert.remove(), 3000);
+    }
+
+    // Inicialização
+    await loadOptions();
+    await loadAssociations();
+});
+</script>
+{% endblock %}

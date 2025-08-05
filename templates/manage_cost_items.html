@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}Gerenciar Itens de Custo{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <h2 class="mb-0">
+            <i class="fas fa-coins me-2"></i>Itens de Custo
+        </h2>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#novoItemModal">
+            <i class="fas fa-plus-circle me-2"></i>Novo Item
+        </button>
+    </div>
+
+    <!-- Modal de Novo Item -->
+    <div class="modal fade" id="novoItemModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: #093A60; border-bottom: 3px solid #B9231C;">
+                    <h5 class="modal-title text-white">
+                        <i class="fas fa-file-invoice-dollar me-2"></i>Novo Item de Custo
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form method="POST">
+                    <div class="modal-body">
+                        <div class="mb-4">
+                            <label class="form-label">Nome do Item</label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   name="name" 
+                                   required
+                                   placeholder="Ex: Manutenção de Equipamentos">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Valor Total (R$)</label>
+                            <input type="number" 
+                                   step="0.01" 
+                                   class="form-control" 
+                                   name="total_value" 
+                                   required
+                                   placeholder="Ex: 1500.00">
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top-0">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="fas fa-times me-2"></i>Cancelar
+                        </button>
+                        <button type="submit" class="btn text-white" style="background-color: #B9231C;">
+                            <i class="fas fa-save me-2"></i>Salvar Item
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabela de Itens -->
+    <div class="card border-0 shadow-lg">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-primary text-white">
+                        <tr>
+                            <th class="text-center align-middle">Item</th>
+                            <th class="text-center align-middle">Valor Total</th>
+                            <th class="text-center align-middle">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                        <tr>
+                            <td class="text-center align-middle">
+                                <div class="d-flex align-items-center justify-content-center">
+                                    <div class="avatar-icon bg-primary text-white rounded-circle mx-3">
+                                        <i class="fas fa-tag"></i>
+                                    </div>
+                                    <strong>{{ item.name }}</strong>
+                                </div>
+                            </td>
+                            <td class="text-center align-middle">R$ {{ "%.2f"|format(item.total_value) }}</td>
+                            <td class="text-center align-middle">
+                                <div class="d-flex gap-2 justify-content-center">
+                                    <a href="#" class="btn btn-sm btn-primary"
+                                       data-bs-toggle="tooltip"
+                                       title="Editar Item">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form action="#" method="POST">
+                                        <button type="submit" 
+                                                class="btn btn-sm btn-danger"
+                                                data-bs-toggle="tooltip"
+                                                title="Excluir Item"
+                                                onclick="return confirm('Tem certeza que deseja excluir este item?')">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Estilos consistentes com a página de usuários */
+    .avatar-icon {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .table th {
+        vertical-align: middle;
+        text-align: center;
+        padding: 1rem 1.5rem !important;
+    }
+
+    .table td {
+        vertical-align: middle;
+        text-align: center;
+        padding: 1.25rem 1.5rem !important;
+    }
+
+    .btn-sm {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% block title %}Gerenciar Usuários{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <h2 class="mb-0">
+            <i class="fas fa-users-cog me-2"></i>Gerenciar Usuários
+        </h2>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#novoUsuarioModal">
+            <i class="fas fa-user-plus me-2"></i>Novo Usuário
+        </button>
+    </div>
+
+    <!-- Modal de Novo Usuário -->
+    <div class="modal fade" id="novoUsuarioModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <!-- Cabeçalho com cores corporativas -->
+                <div class="modal-header" style="background-color: #093A60; border-bottom: 3px solid #B9231C;">
+                    <h5 class="modal-title text-white">
+                        <i class="fas fa-user-plus me-2"></i>Cadastrar Novo Usuário
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form method="POST">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Nome de Usuário</label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   name="username" 
+                                   required
+                                   placeholder="Ex: joaosilva">
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Departamento</label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       name="department"
+                                       placeholder="Ex: TI">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Centro de Custo</label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       name="cost_center"
+                                       placeholder="Ex: 001">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Unidade</label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       name="unit"
+                                       placeholder="Ex: Administrativo">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top-0">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="fas fa-times me-2"></i>Cancelar
+                        </button>
+                        <button type="submit" class="btn text-white" style="background-color: #B9231C;">
+                            <i class="fas fa-save me-2"></i>Salvar Usuário
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabela de Usuários -->
+    <div class="card border-0 shadow-lg">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-primary text-white">
+    <tr>
+        <th class="text-center align-middle">Usuário</th>
+        <th class="text-center align-middle">Departamento</th>
+        <th class="text-center align-middle">Centro de Custo</th>
+        <th class="text-center align-middle">Unidade</th>
+        <th class="text-center align-middle">Ações</th>
+    </tr>
+</thead>
+                    <tbody>
+    {% for user in users %}
+    <tr>
+        <td class="text-center align-middle">
+            <div class="d-flex align-items-center justify-content-center">
+                <div class="avatar-icon bg-primary text-white rounded-circle mx-3">
+                    <i class="fas fa-user"></i>
+                </div>
+                <strong>{{ user.username }}</strong>
+            </div>
+        </td>
+        <td class="text-center align-middle">{{ user.department or '-' }}</td>
+        <td class="text-center align-middle">{{ user.cost_center or '-' }}</td>
+        <td class="text-center align-middle">{{ user.unit or '-' }}</td>
+        <td class="text-center align-middle">
+            <div class="d-flex gap-2 justify-content-center">
+                <a href="{{ url_for('edit_user', id=user.id) }}" 
+                   class="btn btn-sm btn-primary"
+                   data-bs-toggle="tooltip"
+                   title="Editar Usuário">
+                    <i class="fas fa-edit"></i>
+                </a>
+                <form action="{{ url_for('delete_user', id=user.id) }}" method="POST">
+                    <button type="submit" 
+                            class="btn btn-sm btn-danger"
+                            data-bs-toggle="tooltip"
+                            title="Excluir Usuário"
+                            onclick="return confirm('Tem certeza que deseja excluir este usuário?')">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </form>
+            </div>
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Estilo adicional -->
+<style>
+    .avatar-icon {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    thead th {
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        padding: 1rem 1.5rem !important;
+    }
+
+    tbody td {
+        padding: 1.25rem 1.5rem !important;
+        vertical-align: middle;
+    }
+
+    .btn-danger {
+        background: #B9231C;
+        border-color: #B9231C;
+    }
+
+    .btn-danger:hover {
+        background: #D32F2F;
+        border-color: #D32F2F;
+    }
+</style>
+{% endblock %}

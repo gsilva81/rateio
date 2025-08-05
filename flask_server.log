@@ -1,0 +1,20 @@
+INFO:main:Criando a aplicação Flask.
+INFO:main:Configurando URI do banco de dados para: sqlite:////home/ubuntu/rateio_app/src/instance/rateio.db
+INFO:main:Pasta de instância '/home/ubuntu/rateio_app/src/instance' verificada/criada.
+INFO:main:SQLAlchemy inicializado com a aplicação.
+INFO:main:Tabelas do banco de dados criadas/verificadas (se não existiam).
+ * Serving Flask app 'main'
+ * Debug mode: on
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://169.254.0.21:5000
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug: * Restarting with stat
+INFO:main:Criando a aplicação Flask.
+INFO:main:Configurando URI do banco de dados para: sqlite:////home/ubuntu/rateio_app/src/instance/rateio.db
+INFO:main:Pasta de instância '/home/ubuntu/rateio_app/src/instance' verificada/criada.
+INFO:main:SQLAlchemy inicializado com a aplicação.
+INFO:main:Tabelas do banco de dados criadas/verificadas (se não existiam).
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 841-952-598
